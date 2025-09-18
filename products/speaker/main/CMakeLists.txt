@@ -8,7 +8,7 @@ endif()
 
 idf_component_register(
     SRCS ${MAIN_SRCS}
-    INCLUDE_DIRS "."
+    INCLUDE_DIRS "." "modules"
     EMBED_TXTFILES ${EMBEDDED_FILES}
 )
 

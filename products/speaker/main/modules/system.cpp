@@ -32,6 +32,8 @@
 #include "imu_gesture.h"
 #include "touch_sensor.h"
 // audio prompt control
+#include "timer_pusher.h"
+#include <boost/signals2.hpp>
 
 constexpr const char *FUNCTION_OPEN_APP_THREAD_NAME               = "open_app";
 constexpr int         FUNCTION_OPEN_APP_THREAD_STACK_SIZE         = 10 * 1024;
@@ -530,6 +532,11 @@ bool system_init()
     touch_sensor_switch(); // update touch switch
 
     bsp_head_led_brightness_set(5); // set head led brightness to 50
+
+    // Start the periodic timer pusher as part of system init
+    ESP_UTILS_LOGI("Starting timer pusher from system_init");
+    timer_pusher_start();
+
     return true;
 }
 
